@@ -1,0 +1,122 @@
+<div class="page-container">
+  <div class="page-header">
+    <div class="page-header-left">
+      <p-button icon="pi pi-arrow-left" [text]="true" severity="secondary" (onClick)="goBack()" />
+      <h2 class="page-title">{{ isEdit() ? 'Editar Usuário' : 'Novo Usuário' }}</h2>
+    </div>
+  </div>
+
+  <p-card>
+    @if (loading()) {
+      <div class="loading-state">
+        <i class="pi pi-spin pi-spinner" style="font-size: 2rem;"></i>
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="form-grid">
+
+          <div class="form-field full-width">
+            <label for="name" class="form-label">
+              Nome <span class="required">*</span>
+            </label>
+            <input
+              id="name"
+              pInputText
+              formControlName="name"
+              placeholder="Nome completo"
+              [class.ng-invalid]="isFieldInvalid('name')"
+              [class.ng-dirty]="isFieldInvalid('name')"
+            />
+            @if (isFieldInvalid('name')) {
+              <span class="form-error">Nome é obrigatório (mínimo 3 caracteres).</span>
+            }
+          </div>
+
+          <div class="form-field full-width">
+            <label for="email" class="form-label">
+              E-mail <span class="required">*</span>
+            </label>
+            <input
+              id="email"
+              pInputText
+              formControlName="email"
+              placeholder="email@exemplo.com"
+              type="email"
+              [class.ng-invalid]="isFieldInvalid('email')"
+              [class.ng-dirty]="isFieldInvalid('email')"
+            />
+            @if (isFieldInvalid('email')) {
+              <span class="form-error">Informe um e-mail válido.</span>
+            }
+          </div>
+
+          <div class="form-field full-width">
+            <label for="password" class="form-label">
+              Senha @if (!isEdit()) { <span class="required">*</span> }
+              @if (isEdit()) { <span class="optional">(deixe em branco para não alterar)</span> }
+            </label>
+            <p-password
+              inputId="password"
+              formControlName="password"
+              placeholder="Mínimo 6 caracteres"
+              [feedback]="false"
+              [toggleMask]="true"
+              [fluid]="true"
+              [class.ng-invalid]="isFieldInvalid('password')"
+              [class.ng-dirty]="isFieldInvalid('password')"
+            />
+            @if (isFieldInvalid('password')) {
+              <span class="form-error">Senha é obrigatória (mínimo 6 caracteres).</span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="role" class="form-label">Perfil</label>
+            <p-select
+              inputId="role"
+              formControlName="role"
+              [options]="roleOptions"
+              optionLabel="label"
+              optionValue="value"
+              placeholder="Selecione o perfil"
+              [fluid]="true"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="status" class="form-label">Status</label>
+            <p-select
+              inputId="status"
+              formControlName="status"
+              [options]="statusOptions"
+              optionLabel="label"
+              optionValue="value"
+              placeholder="Selecione o status"
+              [fluid]="true"
+            />
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+          <p-button
+            label="Cancelar"
+            icon="pi pi-times"
+            [outlined]="true"
+            severity="secondary"
+            type="button"
+            (onClick)="goBack()"
+          />
+          <p-button
+            [label]="isEdit() ? 'Atualizar' : 'Criar Usuário'"
+            [icon]="isEdit() ? 'pi pi-check' : 'pi pi-plus'"
+            type="submit"
+            [loading]="saving()"
+          />
+        </div>
+      </form>
+    }
+  </p-card>
+</div>
+
+<p-toast />

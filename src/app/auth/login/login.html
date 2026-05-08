@@ -1,0 +1,74 @@
+<div class="login-container">
+
+  <div class="login-header">
+    <div class="login-logo">
+      <img src="/logo.webp" alt="Logo Quebec" style="height: 2rem;" />
+    </div>
+    <h1 class="login-title">Quebec Projetos</h1>
+    <p class="login-subtitle">Faça login para acessar o sistema</p>
+  </div>
+
+  <p-card styleClass="login-card">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      @if (errorMessage()) {
+        <p-message
+          severity="error"
+          [text]="errorMessage()!"
+          styleClass="w-full mb-5"
+        />
+      }
+
+      <div class="form-field">
+        <label for="email" class="form-label">E-mail</label>
+        <input
+          id="email"
+          type="email"
+          pInputText
+          formControlName="email"
+          placeholder="seu@email.com"
+          autocomplete="email"
+          style="width: 100%;"
+          [class.ng-invalid]="isFieldInvalid('email')"
+          [class.ng-dirty]="isFieldInvalid('email')"
+        />
+        @if (isFieldInvalid('email')) {
+          <span class="form-error">Informe um e-mail válido.</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="password" class="form-label">Senha</label>
+        <p-password
+          inputId="password"
+          formControlName="password"
+          placeholder="••••••••"
+          styleClass="password-full"
+          [feedback]="false"
+          [toggleMask]="true"
+          [fluid]="true"
+          autocomplete="current-password"
+          [invalid]="isFieldInvalid('password')"
+        />
+        @if (isFieldInvalid('password')) {
+          <span class="form-error">Senha é obrigatória.</span>
+        }
+      </div>
+
+      <p-button
+        type="submit"
+        label="Entrar"
+        icon="pi pi-sign-in"
+        [fluid]="true"
+        [loading]="loading()"
+        size="large"
+      />
+
+    </form>
+  </p-card>
+
+  <p class="login-footer">
+    © {{ currentYear }} Quebec Ambiental. Todos os direitos reservados.
+  </p>
+
+</div>

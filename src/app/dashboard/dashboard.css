@@ -1,0 +1,25 @@
+.stub-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  gap: 12px;
+}
+
+.stub-icon {
+  font-size: 3rem;
+  color: #d1d5db;
+}
+
+.stub-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #374151;
+  margin: 0;
+}
+
+.stub-desc {
+  color: #9ca3af;
+  margin: 0;
+}

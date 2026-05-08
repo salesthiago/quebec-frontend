@@ -1,0 +1,75 @@
+<div class="shell-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <img src="/logo.webp" alt="Logo" class="sidebar-logo" />
+    </div>
+
+    <nav class="sidebar-nav">
+      @for (item of navItems; track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="nav-item-active"
+          class="nav-item"
+          [pTooltip]="item.label"
+          tooltipPosition="right"
+        >
+          <i [class]="'pi ' + item.icon"></i>
+        </a>
+      }
+      @if (isAdmin()) {
+        <a
+          routerLink="/users"
+          routerLinkActive="nav-item-active"
+          class="nav-item"
+          pTooltip="Usuários"
+          tooltipPosition="right"
+        >
+          <i class="pi pi-users"></i>
+        </a>
+      }
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="brand-text">Quebec<br />Projetos</span>
+    </div>
+  </aside>
+
+  <!-- Main Area -->
+  <div class="main-area">
+    <!-- Top Header -->
+    <header class="top-header">
+      <nav class="breadcrumb">
+        <i class="pi pi-home breadcrumb-home"></i>
+        @if (pageTitle()) {
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">{{ pageTitle() }}</span>
+        }
+      </nav>
+
+      <div class="user-info">
+        <p-avatar
+          [label]="userInitials()"
+          shape="circle"
+          styleClass="user-avatar"
+        />
+        <div class="user-details">
+          <span class="user-name">{{ currentUser()?.name }}</span>
+          <span class="user-role">{{ roleLabel() }}</span>
+        </div>
+        <p-button
+          icon="pi pi-sign-out"
+          [text]="true"
+          severity="secondary"
+          (onClick)="logout()"
+          pTooltip="Sair"
+        />
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="content-area">
+      <router-outlet />
+    </main>
+  </div>
+</div>

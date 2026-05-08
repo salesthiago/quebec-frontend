@@ -1,0 +1,35 @@
+<div class="home-wrapper">
+  <header class="home-header">
+    <div class="home-header-left">
+      <img src="/logo.webp" alt="Logo Quebec" class="home-logo" />
+      <span class="home-brand">Quebec Projetos</span>
+    </div>
+    <div class="home-header-right">
+      <span class="home-username">{{ currentUser()?.name }}</span>
+      <p-button
+        icon="pi pi-sign-out"
+        [text]="true"
+        severity="secondary"
+        (onClick)="logout()"
+        pTooltip="Sair"
+      />
+    </div>
+  </header>
+
+  <main class="home-main">
+    <div class="home-welcome">
+      <h1 class="home-title">Bem-vindo, {{ currentUser()?.name }}!</h1>
+      <p class="home-subtitle">Selecione uma área para começar.</p>
+    </div>
+
+    <div class="home-cards">
+      <p-card styleClass="nav-card" (click)="navigate('/projects')">
+        <div class="nav-card-content">
+          <i class="pi pi-briefcase nav-card-icon"></i>
+          <h3 class="nav-card-title">Projetos</h3>
+          <p class="nav-card-description">Gerencie e acompanhe seus projetos</p>
+        </div>
+      </p-card>
+    </div>
+  </main>
+</div>

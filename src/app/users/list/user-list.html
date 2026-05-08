@@ -1,0 +1,81 @@
+<div class="page-container">
+  <div class="page-header">
+    <div class="page-header-left">
+      <p-button icon="pi pi-arrow-left" [text]="true" severity="secondary" (onClick)="goBack()" />
+      <h2 class="page-title">Usuários</h2>
+    </div>
+    <p-button label="Novo Usuário" icon="pi pi-plus" (onClick)="onCreate()" />
+  </div>
+
+  <div class="toolbar">
+    <input
+      pInputText
+      [(ngModel)]="searchQuery"
+      placeholder="Buscar por nome..."
+      (keyup.enter)="onSearch()"
+      class="search-input"
+    />
+    <p-button icon="pi pi-search" [outlined]="true" (onClick)="onSearch()" />
+  </div>
+
+  <p-table
+    [value]="users()"
+    [loading]="loading()"
+    [paginator]="true"
+    [rows]="10"
+    [totalRecords]="totalRecords()"
+    [rowsPerPageOptions]="[10, 25, 50]"
+    styleClass="p-datatable-gridlines p-datatable-striped"
+    [tableStyle]="{ 'min-width': '56rem' }"
+    currentPageReportTemplate="{first} a {last} de {totalRecords} projetos"
+    [showCurrentPageReport]="true"
+  >
+    <ng-template #header>
+      <tr>
+        <th pSortableColumn="name">
+          Nome <p-sortIcon field="name" />
+        </th>
+        <th>email</th>
+        <th pSortableColumn="status" style="width: 12rem;">
+          Status <p-sortIcon field="status" />
+        </th>
+        
+        <th style="width: 8rem; text-align: center;">Ações</th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-user>
+      <tr>
+        <td>
+          <a class="user-link" (click)="onView(user.id)">{{ user.name }}</a>
+        </td>
+         <td>{{ user.email ?? '—' }}</td>
+        <td>
+          <p-tag
+            [value]="getStatusLabel(user.status)"
+            [severity]="getStatusSeverity(user.status)"
+          />
+        </td>
+       
+        <td style="text-align: center;">
+          <p-button
+            icon="pi pi-pencil"
+            [text]="true"
+            severity="secondary"
+            (onClick)="onEdit(user.id)"
+            pTooltip="Editar"
+          />
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="5" class="empty-message">Nenhum Usuário encontrado.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-toast />
+<p-confirmdialog />

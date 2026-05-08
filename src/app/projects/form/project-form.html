@@ -1,0 +1,131 @@
+<div class="page-container">
+  <div class="page-header">
+    <div class="page-header-left">
+      <p-button icon="pi pi-arrow-left" [text]="true" severity="secondary" (onClick)="goBack()" />
+      <h2 class="page-title">{{ isEdit() ? 'Editar Projeto' : 'Novo Projeto' }}</h2>
+    </div>
+  </div>
+
+  <p-card>
+    @if (loading()) {
+      <div class="loading-state">
+        <i class="pi pi-spin pi-spinner" style="font-size: 2rem;"></i>
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="form-grid">
+
+          <div class="form-field full-width">
+            <label for="name" class="form-label">
+              Nome <span class="required">*</span>
+            </label>
+            <input
+              id="name"
+              pInputText
+              formControlName="name"
+              placeholder="Nome do projeto"
+              [class.ng-invalid]="isFieldInvalid('name')"
+              [class.ng-dirty]="isFieldInvalid('name')"
+            />
+            @if (isFieldInvalid('name')) {
+              <span class="form-error">Nome é obrigatório (mínimo 3 caracteres).</span>
+            }
+          </div>
+
+          <div class="form-field full-width">
+            <label for="description" class="form-label">Descrição</label>
+            <textarea
+              id="description"
+              pTextarea
+              formControlName="description"
+              placeholder="Descrição do projeto"
+              rows="3"
+            ></textarea>
+          </div>
+
+          <div class="form-field">
+            <label for="status" class="form-label">
+              Status <span class="required">*</span>
+            </label>
+            <p-select
+              inputId="status"
+              formControlName="status"
+              [options]="statusOptions"
+              optionLabel="label"
+              optionValue="value"
+              placeholder="Selecione o status"
+              [fluid]="true"
+            />
+            @if (isFieldInvalid('status')) {
+              <span class="form-error">Status é obrigatório.</span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="responsibleId" class="form-label">
+              Responsável <span class="required">*</span>
+            </label>
+            <p-select
+              inputId="responsibleId"
+              formControlName="responsibleId"
+              [options]="users()"
+              optionLabel="name"
+              optionValue="id"
+              placeholder="Selecione o responsável"
+              [filter]="true"
+              filterBy="name,email"
+              [fluid]="true"
+            />
+            @if (isFieldInvalid('responsibleId')) {
+              <span class="form-error">Responsável é obrigatório.</span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="expectedStartDate" class="form-label">Previsão de Início</label>
+            <p-datepicker
+              inputId="expectedStartDate"
+              formControlName="expectedStartDate"
+              dateFormat="dd/mm/yy"
+              [showIcon]="true"
+              placeholder="dd/mm/aaaa"
+              [fluid]="true"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="expectedEndDate" class="form-label">Previsão de Término</label>
+            <p-datepicker
+              inputId="expectedEndDate"
+              formControlName="expectedEndDate"
+              dateFormat="dd/mm/yy"
+              [showIcon]="true"
+              placeholder="dd/mm/aaaa"
+              [fluid]="true"
+            />
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+          <p-button
+            label="Cancelar"
+            icon="pi pi-times"
+            [outlined]="true"
+            severity="secondary"
+            type="button"
+            (onClick)="goBack()"
+          />
+          <p-button
+            [label]="isEdit() ? 'Atualizar' : 'Criar Projeto'"
+            [icon]="isEdit() ? 'pi pi-check' : 'pi pi-plus'"
+            type="submit"
+            [loading]="saving()"
+          />
+        </div>
+      </form>
+    }
+  </p-card>
+</div>
+
+<p-toast />
